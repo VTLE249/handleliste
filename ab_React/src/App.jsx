@@ -1,11 +1,11 @@
 import { useState } from "react";
-import AddForm from "./AddForm";
-import ShoppingList from "./ShoppingList";
+import AddForm from "./components/AddForm";
+import ShoppingList from "./components/ShoppingList";
 import "./App.css"; 
 
 // Jeg har fått litt hjelp fra AI (ChatGPT) for å forstå bruk av state og props,
 // og for å hente inspirasjon til komponentstruktur. 
-// lenke til chatlogg, https://chatgpt.com/c/6996d731-a85c-8395-9433-a8f2372b9f63
+// lenke til chatlogg, https://chatgpt.com/share/69aeefc7-29b0-8010-85ca-92e640db93ac 
 
 
 export default function App() {
@@ -14,7 +14,7 @@ export default function App() {
     { id: 1, name: "Melk", quantity: 2, bought: true },
     { id: 2, name: "Brød", quantity: 1, bought: false },
   ]);
-
+ 
   
   function addItem(name, quantity) {
     const newItem = {
@@ -45,14 +45,16 @@ export default function App() {
   }
 
   return (
-    <>
-      <h1>Handleliste</h1>
-      <AddForm addItem={addItem} />
-      <ShoppingList
-        items={items}
-        toggleBought={toggleBought}
-        updateQuantity={updateQuantity}
-      />
-    </>
+    <main>
+  <section>
+    <h1>Handleliste</h1>
+    <AddForm addItem={addItem} />
+    <ShoppingList
+      items={items}
+      toggleBought={toggleBought}
+      updateQuantity={updateQuantity}
+    />
+  </section>
+</main>
   );
 }
